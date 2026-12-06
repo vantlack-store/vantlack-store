@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VANTLACK | Official Store</title>
+
+<style>
+:root {
+  --bg: #151515;
+  --card: #202020;
+  --white: #fff;
+  --gray: #aaa;
+  --line: #333;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  height: 78px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: #151515;
+  z-index: 10;
+}
+
+.logo {
+  height: 35px;
+  filter: brightness(0) invert(1);
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+nav a:hover {
+  color: var(--gray);
+}
+
+.cart {
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 540px;
+  padding: 70px 8%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.hero small {
+  color: var(--gray);
+  letter-spacing: 4px;
+}
+
+.hero h1 {
+  font-size: clamp(55px, 9vw, 105px);
+  letter-spacing: -7px;
+  margin: 20px 0;
+}
+
+.hero p {
+  color: var(--gray);
+  line-height: 1.8;
+  max-width: 400px;
+}
+
+.hero-image {
+  height: 390px;
+  background: linear-gradient(145deg, #292929, #101010);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+}
+
+.hero-image img {
+  max-width: 75%;
+  max-height: 75%;
+  object-fit: contain;
+}
+
+.button {
+  display: inline-block;
+  background: white;
+  color: black;
+  padding: 15px 25px;
+  margin-top: 28px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+section {
+  padding: 75px 8%;
+  border-top: 1px solid var(--line);
+}
+
+.section-title {
+  margin-bottom: 35px;
+}
+
+.section-title small {
+  color: var(--gray);
+  letter-spacing: 3px;
+}
+
+.section-title h2 {
+  font-size: 40px;
+  margin-top: 12px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.product {
+  background: var(--card);
+  padding-bottom: 25px;
+}
+
+.product-image {
+  height: 350px;
+  background: #242424;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.product-image img {
+  max-height: 85%;
+  max-width: 85%;
+  object-fit: contain;
+}
+
+.product-info {
+  padding: 22px;
+}
+
+.product-info h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.product-info p {
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+.price {
+  margin: 18px 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+select {
+  background: #151515;
+  color: white;
+  border: 1px solid #555;
+  padding: 12px;
+  width: 100%;
+}
+
+.product button {
+  width: 100%;
+}
+
+.payment {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.payment article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 25px;
+}
+
+.payment p {
+  color: var(--gray);
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+footer {
+  padding: 35px 8%;
+  border-top: 1px solid var(--line);
+  color: var(--gray);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+footer a {
+  margin-left: 18px;
+}
+
+@media(max-width: 700px) {
+  header {
+    padding: 0 5%;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 55px 7%;
+  }
+
+  .hero-image {
+    height: 290px;
+  }
+
+  section {
+    padding: 55px 7%;
+  }
+
+  .products,
+  .payment {
+    grid-template-columns: 1fr;
+  }
+
+  .product-image {
+    height: 300px;
+  }
+
+  footer {
+    flex-direction: column;
+  }
+
+  footer a {
+    margin: 0 15px 0 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#inicio">
+    <img src="vantlack-logotipo.png" class="logo" alt="VANTLACK">
+  </a>
+
+  <nav>
+    <a href="#coleccion">Colección</a>
+    <a href="#pagos">Pagos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <button class="cart" onclick="verCarrito()">
+    Carrito (<span id="contador">0</span>)
+  </button>
+</header>
+
+<main>
+
+<div class="hero" id="inicio">
+  <div>
+    <small>STREETWEAR · GUATEMALA</small>
+    <h1>VANTLACK</h1>
+    <p>
+      Diseño esencial. Identidad propia.
+      Prendas creadas para destacar sin necesidad de exagerar.
+    </p>
+    <a href="#coleccion" class="button">EXPLORAR COLECCIÓN</a>
+  </div>
+
+  <div class="hero-image">
+    <img src="vantack-logo.png" alt="Símbolo VANTLACK">
+  </div>
+</div>
+
+<section id="coleccion">
+  <div class="section-title">
+    <small>PRIMERA COLECCIÓN</small>
+    <h2>Essential Collection</h2>
+  </div>
+
+  <div class="products">
+    <article class="product">
+      <div class="product-image">
+        <img src="essential-black.png" alt="Essential Tee negra">
+      </div>
+
+      <div class="product-info">
+        <h3>Essential Tee — Black</h3>
+        <p>Camiseta negra · Corte regular</p>
+
+        <div class="price">Precio por confirmar</div>
+
+        <label for="talla">Selecciona tu talla:</label>
+        <select id="talla">
+          <option value="S">Small (S)</option>
+          <option value="M">Medium (M)</option>
+        </select>
+
+        <button class="button" onclick="agregarCarrito()">
+          AGREGAR AL CARRITO
+        </button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="pagos">
+  <div class="section-title">
+    <small>FORMAS DE PAGO</small>
+    <h2>Compra con confianza</h2>
+  </div>
+
+  <div class="payment">
+    <article>
+      <h3>Transferencia</h3>
+      <p>Recibimos transferencias bancarias mediante Banrural.</p>
+    </article>
+
+    <article>
+      <h3>Confirmación</h3>
+      <p>Verificamos el pago antes de confirmar tu pedido.</p>
+    </article>
+
+    <article>
+      <h3>Comprobante</h3>
+      <p>Envía tu comprobante a nuestro WhatsApp.</p>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer id="contacto">
+  <p>© 2026 VANTLACK</p>
+
+  <div>
+    <a href="https://instagram.com/vantlack.store" target="_blank">
+      Instagram
+    </a>
+
+    <a href="https://wa.me/50259156249" target="_blank">
+      WhatsApp
+    </a>
+  </div>
+</footer>
+
+<script>
+let carrito = [];
+
+function agregarCarrito() {
+  const talla = document.getElementById("talla").value;
+
+  carrito.push({
+    producto: "Essential Tee Black",
+    talla: talla
+  });
+
+  document.getElementById("contador").textContent = carrito.length;
+
+  alert("Producto agregado al carrito.");
+}
+
+function verCarrito() {
+  if (carrito.length === 0) {
+    alert("Tu carrito está vacío.");
+    return;
+  }
+
+  let mensaje = "Hola, quiero realizar este pedido en VANTLACK:\n\n";
+
+  carrito.forEach((item, index) => {
+    mensaje += `${index + 1}. ${item.producto} - Talla ${item.talla}\n`;
+  });
+
+  mensaje += "\nQuisiera confirmar precio, disponibilidad y datos para transferencia Banrural.";
+
+  const url = "https://wa.me/50259156249?text=" +
+    encodeURIComponent(mensaje);
+
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
